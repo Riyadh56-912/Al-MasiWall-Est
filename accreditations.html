@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Al-Masi Wall Contracting</title>
+    <meta name="description" content="CV - Information About Me ...">
+    <meta name="description" content="Riyadh, Alamri, CV">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="icon/Icon-site.png">
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+</head>
+<body>
+ <header>
+  <nav>
+    <h2>Al-Masi <span>Wall</span></h2>
+
+    <ul id="actions">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="accreditations.html">Accreditations & Classification</a></li>
+      <li><a href="our-work.html">Our Works</a></li>
+      <li><a href="accreditations-ar.html">AR</a></li>
+    </ul>
+
+    <button id="menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+</header>
+   <main>
+   <section class="accreditations" id="accreditations">
+    <h2>Accreditations And Classification</h2>
+
+    <div class="box">
+
+        <!-- سجل تجاري -->
+        <div class="card">
+            <i class="fa-solid fa-file-contract"></i>
+            <h5>Commercial Registration</h5>
+            <p>
+                Registered as a General Contracting Establishment with an official commercial registration.<br>
+                Certified Commercial Registration issued in Najran — 2021.<br>
+                CR Number: <strong>5950121334</strong>
+            </p>
+        </div>
+ <!-- كرت الضريبة VAT -->
+        <div class="card">
+            <i class="fa-solid fa-receipt"></i>
+            <h5>VAT Registration</h5>
+            <p>
+                Registered for Value Added Tax (VAT) under the official ZATCA records.<br>
+                VAT Number: <strong>310862764900003</strong><br>
+                Compliant with e-invoicing, QR-code verification, and periodic VAT filing.
+            </p>
+        </div>
+        <!-- أنشطة المقاولات -->
+        <div class="card">
+            <i class="fa-solid fa-building"></i>
+            <h5>Contracting Activities</h5>
+            <p>
+                Classified by the Saudi Contractors Authority as a General Contracting Establishment,<br>
+                licensed to execute villa construction, structural concrete works, masonry,<br>
+                finishing, and complete project management.
+            </p>
+        </div>
+
+        <!-- العملاء والمشاريع الرئيسية -->
+        <div class="card">
+            <i class="fa-solid fa-handshake"></i>
+            <h5>Main Clients & Projects</h5>
+            <p>
+                Collaboration with major main contractors classified by the Saudi Contractors Authority,<br>
+                under documented and certified contracts issued by the Chambers of Commerce.
+            </p>
+        </div>
+
+       
+
+        <!-- الجودة والالتزام -->
+        <div class="card">
+            <i class="fa-solid fa-shield-halved"></i>
+            <h5>Quality & Compliance</h5>
+            <p>
+                Dedicated to quality assurance, safety standards, and regulatory compliance<br>
+                following Saudi construction codes and project guidelines.
+            </p>
+        </div>
+
+        <!-- القدرات الفنية والإدارية -->
+        <div class="card">
+            <i class="fa-solid fa-gears"></i>
+            <h5>Technical & Administrative Capability</h5>
+            <p>
+                Skilled engineers, supervisors, and project managers with strong experience<br>
+                in documentation, structural works, and coordination with MEP trades on site.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+</main>
+<footer>
+    <div class="content-footer">
+        <h2>Site Developed & <span> Managed by:</span></h2>
+        <br><p>
+Riyadh Alaamri — IT Systems Specialist        </p>
+        <p class="end">
+            <span>© Al-Masi Wall Contracting Est. — All Rights Reserved</span>
+        </p>
+    </div>
+</footer>
+<script>
+  const menuBtn = document.getElementById('menu');
+  const navList = document.querySelector('nav ul');
+
+  if (menuBtn && navList) {
+    menuBtn.addEventListener('click', () => {
+      navList.classList.toggle('open');
+    });
+  }
+</script>
+
+</body>
+</html>

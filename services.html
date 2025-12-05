@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Al-Masi Wall Contracting</title>
+    <meta name="description" content="CV - Information About Me ...">
+    <meta name="description" content="Riyadh, Alamri, CV">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="icon/Icon-site.png">
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+</head>
+<body>
+ <header>
+  <nav>
+    <h2>Al-Masi <span>Wall</span></h2>
+
+    <ul id="actions">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="accreditations.html">Accreditations & Classification</a></li>
+      <li><a href="our-work.html">Our Works</a></li>
+      <li><a href="services-ar.html">AR</a></li>
+    </ul>
+
+    <button id="menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+</header>
+   <main>
+   <section class="services" id="services">
+    <h2>Our Services</h2>
+    <p class="section-desc">
+        We provide high-quality construction and contracting services with 
+        a focus on quality, integrity, and precision. Our work covers residential, 
+        structural and finishing works, managed by expert teams committed 
+        to delivering excellence in every project.
+    </p>
+
+    <div class="services-cards">
+
+        <div class="service-card">
+            <i class="icon">🏗️</i>
+            <h3>Structural Construction</h3>
+            <p>Execution of reinforced concrete works including foundations, columns, slabs and beams.</p>
+        </div>
+
+        <div class="service-card">
+            <i class="icon">🏠</i>
+            <h3>Villa Construction</h3>
+            <p>Full construction of residential villas from excavation to final delivery.</p>
+        </div>
+
+        <div class="service-card">
+            <i class="icon">🧱</i>
+            <h3>Block & Masonry Works</h3>
+            <p>Professional block installation, internal partitions, and insulation works.</p>
+        </div>
+
+        <div class="service-card">
+            <i class="icon">🎨</i>
+            <h3>Finishing Works</h3>
+            <p>Painting, decoration, tiling, plastering, carpentry and all interior finishing tasks.</p>
+        </div>
+
+        <div class="service-card">
+            <i class="icon">📐</i>
+            <h3>Engineering Supervision</h3>
+            <p>Quality inspection, supervision, and ensuring compliance with project specifications.</p>
+        </div>
+
+        <div class="service-card">
+            <i class="icon">📋</i>
+            <h3>Project Management</h3>
+            <p>Planning, scheduling, cost control, and full project oversight until handover.</p>
+        </div>
+
+    </div>
+
+    <a href="contactme.html" class="services-btn">Contact Us</a>
+</section>
+
+</main>
+<footer>
+    <div class="content-footer">
+        <h2>Site Developed & <span> Managed by:</span></h2>
+        <br><p>
+Riyadh Alaamri — IT Systems Specialist        </p>
+        <p class="end">
+            <span>© Al-Masi Wall Contracting Est. — All Rights Reserved</span>
+        </p>
+    </div>
+</footer>
+<script>
+  const menuBtn = document.getElementById('menu');
+  const navList = document.querySelector('nav ul');
+
+  if (menuBtn && navList) {
+    menuBtn.addEventListener('click', () => {
+      navList.classList.toggle('open');
+    });
+  }
+</script>
+</body>
+</html>

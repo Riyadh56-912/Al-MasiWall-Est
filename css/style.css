@@ -1,0 +1,1491 @@
+:root{
+    --primaryColor: rgb(202, 197, 192);
+    --secondaryColor: #f7bcf7;
+    --lightColor: #0b0b0b;
+    --bgColor-1: rgb(25, 74, 91);
+    --bgColor-2: #22282a;
+    --padding: 8%;
+
+}
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html{
+
+    font-size: 16px;
+    color: var(--lightColor);
+}
+.ar-page {
+    direction: rtl;
+    text-align: center;   /* عشان يتوسّط كل شيء */
+}
+
+.ar-page p {
+    text-align: center;   /* وسط الفقرات */
+    margin: 0 auto;
+}
+
+.ar-page h1,
+.ar-page h2,
+.ar-page h5,
+.ar-page h3 {
+    text-align: center;
+}
+/* خط افتراضي للصفحات الإنجليزية */
+body {
+font-family: 'Work Sans', sans-serif;
+}
+
+/* خط خاص بالصفحات العربية (لان عندها lang="ar") */
+html[lang="ar"] body {
+    font-family: "Changa", sans-serif;
+}
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #0d2b36 0%, #136072 40%, #0b1f28 100%);
+    color: white;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* شريط هندسي مائل من اليسار */
+/* Blueprint Grid + CAD Lines */
+/* Concrete Texture Simulation */
+/* Blueprint Grid + CAD Lines */
+/* ===== خلفية بلو برنت + أرقام هندسية ===== */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+
+    background-image:
+        /* شبكة صغيرة 20px */
+        linear-gradient(rgba(255,255,255,0.10) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.10) 1px, transparent 1px),
+
+        /* مربعات كبيرة 100px */
+        linear-gradient(rgba(255,255,255,0.05) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(255,255,255,0.05) 2px, transparent 2px),
+
+        /* خطوط CAD مائلة */
+        linear-gradient(135deg, rgba(255,255,255,0.12), transparent 65%),
+        linear-gradient(25deg, rgba(255,255,255,0.08), transparent 70%);
+
+    background-size:
+        20px 20px,
+        20px 20px,
+        100px 100px,
+        100px 100px,
+        cover,
+        cover;
+
+    opacity: 0.32;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+
+    /* أرقام ومعادلات موزعة (مشفّرة صح داخل الـ URL) */
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='800'%20height='800'%3E%3Ctext%20x='60'%20y='90'%20fill='rgba(255,255,255,0.7)'%20font-size='22'%3E1.00%20m%3C/text%3E%3Ctext%20x='500'%20y='160'%20fill='rgba(255,255,255,0.6)'%20font-size='20'%3E0.25%20m%3C/text%3E%3Ctext%20x='320'%20y='260'%20fill='rgba(255,255,255,0.65)'%20font-size='20'%3EAs%20=%204D16%3C/text%3E%3Ctext%20x='650'%20y='260'%20fill='rgba(255,255,255,0.55)'%20font-size='18'%3EFy%20=%20420%20MPa%3C/text%3E%3Ctext%20x='180'%20y='420'%20fill='rgba(255,255,255,0.6)'%20font-size='20'%3EA%20=%20pr2%3C/text%3E%3Ctext%20x='560'%20y='480'%20fill='rgba(255,255,255,0.55)'%20font-size='18'%3ESM%20=%200%3C/text%3E%3Ctext%20x='260'%20y='620'%20fill='rgba(255,255,255,0.6)'%20font-size='20'%3EL%20=%206.00%20m%3C/text%3E%3C/svg%3E");
+
+    background-repeat: repeat;
+    background-size: 400px 400px;
+    opacity: 0.40;
+}
+h1 {
+    font-size: 4.65rem;
+    margin: 1.7rem 0;
+}
+h2{
+    font-size: 2.5rem;
+    letter-spacing: 0.12rem;
+    cursor: pointer;
+}
+
+h3 {
+    font-size: 1.5rem;
+    margin-bottom: 3.5rem;
+}
+h4 {
+    font-size: 1.25rem;
+    letter-spacing: 0.12rem;
+    color: #f5f2f2ee;
+}
+h5 {
+    font-size: 1.37rem;
+    margin-bottom: 1.2rem;
+    letter-spacing: 1px;
+}
+span {
+    color: var(--primaryColor);
+}
+p {
+    color: #ffffff;
+    letter-spacing: 0.8px;
+    line-height: 1rem;
+    font-size: 0.9rem;
+}
+.home .content{
+    width: 100%;
+    min-height: calc(100vh - 82px); /* عشان يحسب ارتفاع الشاشة بعد الشريط */
+    display: flex;
+    padding-top: 25px;   /* ينزل الكلام شوي تحت */
+    padding-bottom: 100px; /* يعطي مساحة من تحت قبل ما يبدأ القسم اللي بعده */
+}
+.about,
+.accreditations,
+.skills,
+.experiences,
+.our-work,
+.services {
+    background: rgba(3, 28, 36, 0.92);
+    border-radius: 25px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    padding: 3rem var(--padding);
+}
+/* مسافة بين الأقسام عشان تبان منفصلة */
+.about {
+    margin-top: 6rem;
+}
+/* Fix about card width in English version */
+.en-page .about .about-card {
+    width: 90%;
+    max-width: 500px;
+    margin: 20px auto;
+}
+
+/* Text inside about card */
+.en-page .about .about-card p,
+.en-page .about .about-card h3 {
+    text-align: center;
+    line-height: 1.6;
+}
+.experiences {
+    margin-bottom: 5rem;
+}
+
+.btn{
+    background-color: var(--primaryColor);
+    color: var(--lightColor);
+    text-decoration: none;
+    font-weight: bold;
+    padding: 1rem 1.40rem;
+    border-radius: 40px;
+    transition: 0.94s;
+    border: 2px solid transparent;
+    z-index: 100;
+}
+.btn:hover{
+    background-color: transparent;
+    border: 2px solid var(--primaryColor);
+
+}
+.content {
+    flex-grow: 1;
+    padding: 0 var(--padding);
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+}
+.container-texts{
+    position: relative;
+    bottom: 5px;
+}
+.social {
+    margin-top: 3.5rem;
+}
+.social a{
+    text-decoration: none;
+}
+.social img {
+    margin-right: 2rem;
+    width: 2.5rem;
+    transition: 0.50s;
+}
+.social img:hover{
+    transform:scale(1.3);
+}
+.home .container-images{
+    width: 45%;
+    height: 90%;
+    position: relative;
+    align-self: flex-end;
+}
+.home .container-images img{
+    position:absolute;
+    bottom: 0;
+    height: 100%;
+    left: 65%;
+    transform: translateX(-50%);
+    transition: bottom 1s, left 1s;
+}
+/* إطار صفحة About Us المستقلّة */
+/* القسم كامل */
+.about {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* الكارد الغامق اللي فيه النص */
+.about .container-texts {
+    max-width: 950px;          /* عرض الكارد (تقدر تزود أو تنقص) */
+    margin: 140px auto 80px;   /* المسافة من فوق وتحت */
+    padding: 40px 60px;        /* حواف داخلية أقل عشان ما يكون طويل مرة */
+    background: rgba(0, 0, 0, 0.32);
+    border-radius: 26px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* ترتيب النصوص داخل الكارد */
+.about .about-wrapper {
+    max-width: 100%;
+}
+
+/* الفقرات تكون سطرها طويل ومقروء */
+.about p {
+    max-width: 100%;
+    line-height: 1.7;
+}
+
+/* قائمة النقاط تكون متقاربة شوي */
+.about .about-list li {
+    margin-bottom: 0.35rem;
+}s
+
+/* تأكد أن النص داخل الكرت مو ضيّق */
+.about-wrapper p{
+    max-width: 100%;
+    line-height: 1.7;
+}
+/* تنسيق بطاقة من نحن للجوال */
+@media (max-width: 768px) {
+    .about-wrapper {
+        width: 90% !important;           /* يمسك العرض */
+        margin: 20px auto !important;    /* يوسّط البطاقة */
+        padding: 25px 20px !important;   /* فراغات داخلية */
+        border-radius: 20px !important;  /* زوايا ناعمة */
+        box-shadow: 0 0 20px rgba(0,0,0,0.25);
+        background: rgba(0, 0, 0, 0.35) !important;
+    }
+/* تكبير كارد صفحة من نحن (العربية) على الجوال */
+@media (max-width: 768px) {
+
+  /* الكارد الرئيسي اللي فيه النص */
+  .ar-page .about .container-texts {
+    width: 94vw;          /* تقريباً عرض الشاشة */
+    max-width: 94vw;
+    margin: 0 auto;       /* يوسّطه وسط الصفحة */
+    padding-inline: 18px; /* مسافة بسيطة يمين ويسار داخل الكارد */
+  }
+
+  /* لو الخلفية/الإطار على الـ about-wrapper برضو كبّره */
+  .ar-page .about .about-wrapper {
+    width: 100%;
+  }
+
+  /* تخفيف الطول شوي */
+  .ar-page .about {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
+  /* ترتيب النص داخل الكارد */
+  .ar-page .about p,
+  .ar-page .about li,
+  .ar-page .about h3,
+  .ar-page .about h4 {
+    text-align: center;
+  }
+}
+    .about-wrapper h2,
+    .about-wrapper h3,
+    .about-wrapper h4 {
+        text-align: center !important;   /* يوسّط العناوين */
+        margin-bottom: 15px !important;
+        line-height: 1.6 !important;
+    }
+
+    .about-info,
+    .about-text,
+    .about-list {
+        text-align: center !important;   /* يوسّط النص */
+        font-size: 15px !important;      /* حجم مناسب */
+        line-height: 1.9 !important;     /* سطر مريح */
+    }
+
+    .about-list li {
+        margin-bottom: 10px !important;  /* مسافة بين النقاط */
+        list-style-position: inside;
+    }
+}
+.about-wrapper h1,
+.about-wrapper h2,
+.about-wrapper h3{
+    text-align: left;   /* أو center إذا حاب */
+    margin-bottom: 0.8rem;
+}
+.about{
+    padding: 2rem var(--padding);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+.about-container {
+    width: 75%;          /* يخليه أعرض */
+    max-width: 1100px;   /* يمنع أنه يصير عريض زيادة */
+    padding: 40px 50px;  /* يقلل الارتفاع */
+    margin: 60px auto;   /* يخليه بالنص */
+    background: rgba(0, 0, 0, 0.40);
+    border-radius: 25px;
+}
+.about-container p {
+    line-height: 1.4;   /* كان غالباً 1.8 أو 2.0 */
+    font-size: 17px;    /* أكبر شوي وواضح */
+}
+.about-container p + p {
+    margin-top: 10px;
+}
+.about .container-texts{
+    width: 35%;
+    color: var(--primaryColor);
+}
+.skills{
+    padding: 2rem var(--padding);
+}
+.text-center{
+    text-align: center;
+}
+.box{
+    display:flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.card {
+    width:500px;
+    background-color: var(--bgColor-2);
+    border-radius: 30%;
+    padding: 1.4rem 2rem;
+}
+.card i{
+    font-size: 2.50rem;
+    text-align:center;
+    color: var(--primaryColor);
+    margin: 1rem;
+}
+.card h5{
+    text-align:left;
+    font-size: 1.1rem;
+    color: var(--primaryColor);
+}
+.experiences{
+    padding: 2rem var(--padding);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.experiences .container-images{
+    width: 200%;
+}
+.experiences .container-images img{
+    width: 100%;
+}
+.container-experiences h1{
+    font-size: 3rem;
+    color: var(--primaryColor);
+}
+.experiences{
+    display: flex;
+}
+footer {
+    text-align: center;
+    padding: 50px 0;
+    margin-top: 80px;
+    position: relative;
+}
+
+footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 1px;
+    background: rgba(255,255,255,0.25);
+}
+
+footer h3, footer p {
+    color: rgba(255,255,255,0.85);
+}
+footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 1px;
+    background: rgba(255,255,255,0.25);
+}
+
+footer h3, footer p {
+    color: rgba(255,255,255,0.85);
+}
+
+footer h3, footer p {
+    color: white;
+    margin-bottom: 10px;
+}
+footer .content-footer{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+footer .content-footer p{
+    color:#a09c7b;
+    text-align: center;
+    width: 500px;
+    margin-top: 1rem;
+}
+footer .content-footer end{
+    color:#546b72;
+    margin-top: 1rem;
+}
+    html{
+        font-size: 13px;
+    }
+    .home .container-images img{
+        display:none;
+    }
+      
+    .container-texts{
+        bottom:0em;
+    }
+    .social{
+        margin-top:70px;
+    }
+    h3{
+        margin-bottom:70px;
+    }  
+    h1 {
+        font-size: 2.6rem;
+    }
+    .box{
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    .card {
+        width: 200px;
+    }
+    .experiences .container-images img{
+        display: none;
+    }
+    .container-experiences h1 {
+        text-align: center;
+        padding-left: 5rem;
+    }
+    footer .content-footer p{
+        width: 100%;
+    }
+    
+
+@media screen and (min-width:576px) and (max-width: 767px) {
+    :root{
+        --padding: 1.5rem;
+    }
+    html{
+        font-size: 13px;
+    }
+    .home .container-images img{
+        display: none;
+    }
+    .container-texts{
+        bottom:0em;
+    }
+    .social{
+        margin-top:70px;
+    }
+    h3{
+        margin-bottom:70px;
+    }
+  
+    h1 {
+        font-size: 2.6rem;
+        margin-top: 7rem;
+    }
+    .box{
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    .card {
+        width: 200px;
+    }
+    .experiences .container-images img{
+        display: none;
+    }
+    .container-experiences h1 {
+        text-align: center;
+        padding-left: 5rem;
+    }
+    footer .content-footer p{
+        width: 100%;
+    }
+    
+}
+@media screen and (min-width:800) and (max-width: 1024px) {
+    :root{
+        --padding: 1.5rem;
+    }
+    html{
+        font-size: 13px;
+    }
+    .home .container-images img{
+        display: none;
+    }
+    .container-texts{
+        bottom:0em;
+    }
+    .social{
+        margin-top:70px;
+    }
+    h3{
+        margin-bottom:70px;
+    }
+
+    h1 {
+        font-size: 2.6rem;
+        margin-top: 7rem;
+    }
+    .box{
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    .card {
+        width: 200px;
+    }
+    .experiences .container-images img{
+        display: none;
+    }
+    .container-experiences h1 {
+        text-align: center;
+        padding-left: 5rem;
+    }
+    footer .content-footer p{
+        width: 100%;
+    }
+    
+}
+/* ===== أقسام واضحة منفصلة كأنها صفحات ===== */
+
+section {
+    padding-top: 120px;
+    padding-bottom: 120px;
+    min-height: 100vh;
+    position: relative;
+    scroll-margin-top: 85px;
+}
+
+/* فاصل ناعم بين الأقسام */
+section:not(:first-of-type) {
+    margin-top: 80px;         /* يعطي بعد ومسافة */
+}
+
+.about, 
+.skills,
+.experiences,
+.our-work,
+.services {
+    background: rgba(3, 28, 36, 0.92);
+    border-radius: 25px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    padding: 3rem var(--padding);
+}
+/* ===== خدمات ===== */
+
+.services {
+    background: rgba(3, 28, 36, 0.92);
+    padding: 3rem var(--padding);
+    border-radius: 25px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    text-align: center;
+    margin-top: 4rem;
+}
+
+.services h2 {
+    color: white;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    padding-top: 3rem;
+}
+
+.section-desc {
+    color: rgba(255,255,255,0.85);
+    max-width: 700px;
+    margin: 0 auto 2rem auto;
+}
+
+.services-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.8rem;
+    margin-top: 2rem;
+}
+
+.service-card {
+    background: rgba(255,255,255,0.06);
+    padding: 2rem;
+    border-radius: 22px;
+    text-align: center;
+    transition: 0.4s;
+    backdrop-filter: blur(7px);
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    background: rgba(255,255,255,0.12);
+}
+
+.service-card i {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.service-card h3 {
+    color: white;
+    font-size: 1.4rem;
+    margin-bottom: 0.7rem;
+}
+
+.service-card p {
+    color: rgba(255,255,255,0.75);
+    font-size: 0.9rem;
+}
+
+/* زر الخدمات */
+.services-btn {
+    display: inline-block;
+    margin-top: 2.5rem;
+    padding: 1rem 2.5rem;
+    background: var(--primaryColor);
+    color: var(--lightColor);
+    border-radius: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.services-btn:hover {
+    background: transparent;
+    border: 2px solid var(--primaryColor);
+    color: var(--primaryColor);
+}
+/* ===== About Us Section – New Style ===== */
+
+/* ---- شكل كرت About Us ---- */
+/* ========== Accreditations Section ========== */
+
+.accreditations {
+    padding: 5rem var(--padding);
+    min-height: 100vh;
+}
+
+.accreditations h2 {
+    text-align: center;
+    font-size: 2.4rem;
+    margin-bottom: 2.5rem;
+    color:#546b72;
+    padding-top: 3rem;
+}
+
+/* الشبكة اللي ترتب الكروت */
+.accreditations .box {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);  /* 3 كروت في الصف */
+    gap: 2.5rem;                             /* المسافة بين الكروت */
+    justify-content: center;
+    align-items: start;
+    margin-top: 3rem;
+}
+
+/* تصميم الكرت نفسه */
+.accreditations .card {
+    position: relative;
+    padding: 2rem 1.8rem;
+    border-radius: 24px;
+    background: linear-gradient(
+        145deg,
+        rgba(0, 0, 0, 0.65),
+        rgba(0, 0, 0, 0.82)
+    );
+    height: auto;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    overflow: hidden;
+    backdrop-filter: blur(6px);
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+/* شريط إضاءة خفيف في الأعلى */
+.accreditations .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        120deg,
+        rgba(255, 255, 255, 0.12),
+        transparent 40%,
+        transparent 60%,
+        rgba(255, 255, 255, 0.08)
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+
+/* تأثير الهوفر */
+.accreditations .card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.9);
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+.accreditations .card:hover::before {
+    opacity: 1;
+}
+
+/* الأيقونة */
+.accreditations .card i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    margin-bottom: 1.2rem;
+    font-size: 1.5rem;
+    background: radial-gradient(circle at 30% 0%,
+        rgba(255, 255, 255, 0.95),
+        rgba(255, 255, 255, 0.1)
+    );
+    color: var(--primaryColor);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.7);
+}
+.accreditations .card i {
+    color: var(--primaryColor);
+    background: rgba(52, 75, 47, 0.9); /* ← خلفية فاتحة */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.8);
+}
+
+/* عنوان الكرت */
+.accreditations .card h5 {
+    font-size: 1.2rem;
+    margin-bottom: 0.9rem;
+    color: var(--lightColor);
+    letter-spacing: 0.03em;
+}
+.accreditations .card h5 {
+    font-size: 1.2rem;
+    margin-bottom: 0.9rem;
+    color: #ffffff;        /* ← أبيض واضح */
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+/* نص الكرت */
+.accreditations .card p {
+    font-size: 0.98rem;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.85);
+}
+.accreditations .card p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.95);   /* ← أقوى بكثير */
+    font-weight: 400;
+}
+
+/* للجوالات تصغير بسيط */
+@media screen and (max-width: 575px) {
+    .accreditations {
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+    }
+
+    .accreditations .card {
+        padding: 1.6rem 1.4rem;
+    }
+
+    .accreditations .card h5 {
+        font-size: 1.05rem;
+    }
+
+    .accreditations .card p {
+        font-size: 0.9rem;
+    }
+}
+/* ========== Our Work Section ========== */
+
+.our-work {
+    padding: 4rem var(--padding);
+    min-height: 100vh;
+    padding-top: 13rem;
+    padding-bottom: 5rem;
+
+}
+
+.our-work h2 {
+    text-align: center;
+    font-size: 2.4rem;
+    margin-bottom: 0.8rem;
+    color:#a09c7b;
+}
+
+.our-work .subtitle {
+    text-align: center;
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 700px;
+    margin: 0 auto 3rem auto;
+}
+
+.projects-grid {
+    grid-template-columns: repeat(1, minmax(200px, 2fr));
+    gap: 4rem;
+    align-items:stretch;
+    padding-top: 4rem;
+}
+
+/* كرت المشروع */
+.project-card {
+    background: rgba(0, 0, 0, 0.45);
+    border-radius: 20px;
+    padding: 2rem 1.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.7);
+    color: #fff;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 26px 55px rgba(0, 0, 0, 0.9);
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* تفاصيل داخل الكرت */
+.project-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    color:#546b72;
+}
+
+.project-card .location {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.project-card .client {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.project-card .scope {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* للجوال */
+@media screen and (max-width: 768px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.about {
+    width: 90%;
+    max-width: 900px;
+    margin: 3rem auto;
+    padding: 3rem 3rem;
+    background: rgba(3, 28, 36, 0.95);
+    border-radius: 25px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.55);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;   /* يخلي كل شي في النص */
+    text-align: center;    /* يخلي النصوص وسط */
+}
+
+/* العنوان */
+.about h2 {
+    font-size: 2.5rem;     /* أكبر */
+    margin-bottom: 0.3rem;
+    color: var(--primaryColor);
+    
+}
+.about-wrapper {
+    margin-top: 40px !important;   /* بدل 100px اللي كانت نازلة كثير */
+}
+.about-wrapper {
+    max-width: 900px;       /* حجم عرض الكارد */
+    margin: 40px auto 0;    /* هنا رفعته فوق (أقل مسافة فوق) */
+    padding: 35px 45px;     /* قللت البادينج حتى يصير أقصر */
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.35);
+}
+.about {
+    padding-top: 0px !important;   /* بدّل الرقم حسب ما يناسبك */
+}
+
+.about-wrapper h2 {
+    margin-top: 0 !important; /* يخلي العنوان قريب من الأعلى */
+}
+
+.about-info, .about-list, p {
+    margin-bottom: 10px;   /* يقلل المسافات بين الفقرات */
+}
+.about-content {
+    padding-top: 40px !important;   /* بدل 120px اللي تسبب النزول */
+    padding-bottom: 40px !important;
+}
+
+.about h2 {
+    margin-top: 10px !important;    /* عنوان About Us يرتفع */
+}
+/* الاسم تحت العنوان */
+.about h3 {
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+    color: rgba(255,255,255,0.85);
+}
+
+/* التاق حق المؤسسة وسنة التأسيس */
+.about-tag {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    justify-content: center;  /* يصير في النص */
+    margin-bottom: 1.5rem;
+}
+
+.about-icon {
+    font-size: 2.2rem;
+}
+
+.about-info {
+    text-align: left;
+}
+
+.about-label {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.85);
+}
+
+.about-badge {
+    font-size: 0.9rem;
+    padding: 0.25rem 0.8rem;
+    border-radius: 50px;
+    background: rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.95);
+}
+
+/* تنسيق الفقرات */
+.about p,
+.about-list {
+    width: 100%;
+    max-width: 100%;
+    font-size: 1.25rem;         /* أكبر */
+    line-height: 2.1;           /* مريح للعين */
+    color: rgba(255,255,255,0.92);
+    text-align: center;           /* يسار طبيعي */
+    margin: 0 auto;
+}
+
+/* النقاط */
+.about-list {
+    text-align: center;
+    width: 100%;
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.88);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+}
+
+/* العناوين الداخلية */
+.about h4 {
+    font-size: 1.4rem;
+    color: var(--primaryColor);
+    margin-top: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+/* ضبط طول السكشن */
+section#about {
+    padding-top: 80px;
+    padding-bottom: 80px;
+    min-height: auto;
+}
+.about {
+    width: 95%;
+    max-width: 1300px;        /* عريض جدًا */
+    margin: 3rem auto;
+    padding: 3rem 4rem;
+}
+/* العنوان الرئيسي والفرعي والتاق في النص */
+.about h2,
+.about h3,
+.about-tag {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* الفقرات تاخذ عرض الكرت كامل */
+
+/* قائمة النقاط برضو عريضة */
+.about-list {
+    font-size: 1.02rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+/* ===== FORCE wide text in About Us ===== */
+.about {
+    width: 95%;
+    max-width: 1300px;
+    margin: 3rem auto;
+    padding: 3rem 4rem;
+}
+
+/* خلي الكونتينر ياخذ عرض الكرت كامل */
+.about .container-texts {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+/* ===== Accreditations section layout ===== */
+
+.accreditations {
+    padding: 6rem 0 5rem;   /* مسافة من فوق وتحت */
+}
+
+/* هذا هو الكونتينر اللي يمسك الكروت */
+.accreditations .box {
+    max-width: 1100px;      /* عرض ثابت عشان اليمين واليسار يتساوون */
+    margin: 0 auto;         /* يوسّط الكونتينر في الصفحة */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2.5rem;            /* المسافة بين الكروت */
+    justify-items: center;  /* يوسّط كل كرت داخل العمود */
+}
+
+/* شكل الكرت نفسه (لو حاب تثبّته هنا برضو) */
+.accreditations .card {
+    background: rgba(0, 0, 0, 0.65);
+    padding: 1.8rem 1.6rem;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+}
+/* === Arabic Layout Fix === */
+html[dir="rtl"] body {
+    direction: rtl;
+    text-align: center;
+}
+
+html[dir="rtl"] .content {
+    text-align: center;
+    margin: 0 auto;
+}
+
+/* إصلاح المحاذاة داخل صناديق النص */
+html[dir="rtl"] .text,
+html[dir="rtl"] p,
+html[dir="rtl"] h1,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] h5,
+html[dir="rtl"] h2 {
+    text-align: center !important;
+}
+/* ضبط اتجاه ونص صفحة من نحن العربية فقط */
+.ar-page .about {
+  direction: rtl;
+}
+
+/* الفقرة والنقاط داخل من نحن بالعربي */
+.ar-page .about p,
+.ar-page .about li {
+  text-align: right;
+}
+
+/* نص بطاقة العنوان الصغيرة (label + badge) */
+.ar-page .about .about-info,
+.ar-page .about .about-label,
+.ar-page .about .about-badge {
+  text-align: right;
+}
+
+/* قائمة النقاط (عن خبرتنا ومشاريعنا..) */
+.ar-page .about .about-list {
+  text-align:center;
+  padding-right: 1rem;  /* حرك القائمة شوي لداخل من اليمين */
+  padding-left: 0;
+}
+/* ===== NAVBAR جديد وبسيط ===== */
+
+/* يخلي الهيدر ثابت فوق */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+/* صندوق البار نفسه */
+header nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(16px);
+  border-radius: 0 0 18px 18px;
+}
+
+/* اسم المؤسسة */
+header nav h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #fefae0;
+}
+
+/* اللي داخل الـ span يكون بلون مختلف (Wall مثلاً) */
+header nav h2 span {
+  color: #b4b3af;
+}
+
+/* قائمة الروابط */
+header nav ul {
+  list-style: none;
+    display: flex;
+  gap: 28px;
+}
+
+/* عنصر قائمة */
+header nav ul li a {
+  font-size: 14px;
+  text-decoration: none;
+  color: #f8f9fa;
+  letter-spacing: 0.05em;
+  transition: color 0.2s ease, border-color 0.2s ease;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 4px;
+}
+
+/* حالة hover / الصفحة النشطة */
+header nav ul li a:hover,
+header nav ul li a.active {
+  color: #ffd166;
+  border-color: #ffd166;
+}
+
+/* زر المنيو للجوال */
+#menu {
+  display: none;
+  width: 32px;
+  height: 24px;
+  flex-direction: column;
+  justify-content: space-between;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+#menu span {
+  display: block;
+  height: 3px;
+  border-radius: 999px;
+  background: #fefae0;
+}
+
+/* عشان المحتوى ما يدخل تحت البار الثابت */
+body {
+  padding-top: 80px;
+}
+
+/* ===== موبايل (شاشات صغيرة) ===== */
+@media (max-width: 768px) {
+  header nav {
+    padding: 10px 16px;
+  }
+
+  /* إظهار زر المنيو في الموبايل */
+  #menu {
+    display: flex;
+  }
+
+  /* إخفاء القائمة في الموبايل افتراضياً */
+  header nav ul {
+    position: absolute;
+    top: 60px;
+    right: 12px;
+    left: 12px;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 20px;
+    background: rgba(0, 0, 0, 0.9);
+    border-radius: 16px;
+    display: none;
+  }
+
+  /* لما تنفتح (بنضيف كلاس open بالـ JS) */
+  header nav ul.open {
+    display: flex;
+  }
+
+  header nav ul li a {
+    font-size: 15px;
+  }
+}
+/* =========================
+   MOBILE LAYOUT (max 768px)
+   ========================= */
+@media (max-width: 768px) {
+
+  /* الجسم والخلفية بشكل عام */
+  body {
+    font-size: 14px;
+  }
+
+  header nav {
+    padding: 10px 16px;
+  }
+
+  /* كل السكاشن الرئيسية */
+  .home,
+  .about,
+  .accreditations,
+  .our-work,
+  .contact {
+    min-height: auto;
+    padding: 80px 16px 40px;  /* بدل 50px 100px وأشياء كبيرة */
+  }
+
+  /* المحتوى النصي الرئيسي في كل سكشن */
+  .content,
+  .container-texts,
+  .about-wrapper,
+  .projects-grid,
+  .contact-wrapper,
+  .contact-card,
+  .contact-card.contact-form {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  /* كروت الأعمال والإعتمادات تكون عمود واحد وتاخذ عرض أكبر */
+  .projects-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .project-card {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* عناوين أصغر شوي عشان ما تتقصّف كلمة كلمة */
+  h1 {
+    font-size: 26px;
+    line-height: 1.3;
+  }
+
+  h2 {
+    font-size: 22px;
+    line-height: 1.3;
+  }
+
+  h3 {
+    font-size: 18px;
+  }
+
+  /* نصوص الفقرات */
+  p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* الأزرار تأخذ عرض كامل وتكون مرتبة */
+  .btn,
+  .back-btn {
+    width: 100%;
+    text-align: center;
+    display: inline-block;
+  }
+}
+/* ===================== */
+/*  Mobile Layout Fix    */
+/* ===================== */
+@media (max-width: 768px) {
+
+  /* نخلي البادينغ خفيف والمحتوى ياخذ عرض الشاشة */
+  .home,
+  .about,
+  .our-work,
+  .accreditations,
+  .contact {
+    padding: 90px 16px 60px;
+  }
+
+  /* نخلي النصوص ما تكون ضيقة مره */
+  .home .content,
+  .home .content p,
+  .about .container-texts,
+  .about .about-wrapper,
+  .about .about-wrapper p,
+  .our-work .subtitle,
+  .our-work .projects-grid,
+  .accreditations .box,
+  .contact .contact-wrapper,
+  .contact .contact-card {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  /* كروت الأعمال / الاعتمادات تحت بعض وتاخذ العرض كامل */
+  .projects-grid,
+  .accreditations .box {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .project-card,
+  .accreditations .box > div {
+    width: 100%;
+    margin: 0;
+  }
+
+  /* نخفف تكسر السطور الطويلة في الهوم */
+  .home .content p {
+    line-height: 1.5;
+  }
+}
+/* ===== Fix About (Arabic) card on mobile ===== */
+
+/* يطبق فقط على الصفحات العربية اللي فيها class="ar-page" في الـ body */
+.ar-page .about {
+  padding: 30px 12px;          /* نقلل الحواف عشان المحتوى يستفيد من العرض */
+}
+
+/* نخلي الكرت عريض تقريبا بعرض الشاشة */
+.ar-page .about-wrapper {
+  width: 100%;
+  max-width: 100vw;             /* 90% من عرض الشاشة */
+  margin: 0 auto;              /* يتوسّط أفقياً */
+  box-sizing: border-box;
+}
+
+/* نضبط النصوص جوّا الكرت */
+.ar-page .about-wrapper h2,
+.ar-page .about-wrapper h3,
+.ar-page .about-wrapper p,
+.ar-page .about-wrapper li {
+  text-align: center;
+}
+
+/* على الشاشات الصغيرة نخلي الكرت أعرض وأقصر شوي */
+@media (max-width: 10000px) {
+  .ar-page .about {
+    padding: 20px 10px;
+  }
+
+  .ar-page .about-wrapper {
+    max-width: 100vw;          /* كامل عرض الشاشة تقريباً */
+    padding: 16px 14px;        /* حواف داخلية بسيطة */
+  }
+
+  .ar-page .about-wrapper p,
+  .ar-page .about-wrapper li {
+    font-size: 13px;
+    line-height: 1.6;          /* عشان ما تصير الصفحة طويلة بزيادة */
+  }
+}
+/* Fix about card width in English version */
+.en-page .about .about-card {
+    width: 90%;
+    max-width: 500px;
+    margin: 20px auto;
+}
+
+/* Text inside about card */
+.en-page .about .about-card p,
+.en-page .about .about-card h3 {
+    text-align: center;
+    line-height: 1.6;
+}
+/* ===== About Us (English) card width ===== */
+.about-card {
+    max-width: 900px;    /* عرض مريح على الشاشات الكبيرة */
+    width: 500%;          /* يخلي الكارد عريض في الجوال والتابلت */
+    margin: 0 auto;      /* يوسّطه في النص */
+}
+
+/* اختيارية: لو حسيتها لازالت ضيقة، زوّد النسبة هنا */
+@media (max-width: 768px) {
+    .about-card {
+        width: 95%;
+    }
+}
+/* Fix About page card width on mobile (EN) */
+@media (max-width: 768px) {
+
+  .about .container-texts{
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 18px !important;
+    margin: 0 auto !important;
+  }
+
+  .about .about-wrapper{
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 24px 18px !important;
+    margin: 0 auto !important;
+  }
+}ss
